@@ -62,6 +62,12 @@ body { font-size: 1.0625rem; }
 .statement h2 { font-size: var(--text-display-s); max-width: 16ch; }
 .statement p { color: var(--color-ink-2); }
 
+/* credential */
+.credential { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.credential__figure { font-family: var(--font-display); font-size: var(--text-hero-number, clamp(4.5rem, 11vw, 9.5rem)); line-height: 0.95; letter-spacing: var(--tracking-display); font-weight: var(--display-weight); color: var(--color-ink); }
+.credential__text h2 { font-size: var(--text-2xl); max-width: 16ch; }
+.credential__text p { margin-top: var(--space-md); color: var(--color-ink-2); max-width: 34ch; }
+
 /* contact */
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: start; }
 .contact h2 { font-size: var(--text-section); }
@@ -127,7 +133,7 @@ body { font-size: 1.0625rem; }
 .js .rise.in { opacity: 1; transform: none; }
 
 @media (max-width: 60rem) {
-  .hero__grid, .section-head, .statement, .contact, .product, .about, .footer__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hero__grid, .section-head, .statement, .credential, .contact, .product, .about, .footer__top { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .hero__grid { min-height: 0; }
   .hero__logo { justify-self: start; order: -1; max-width: 420px; }
   .row { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
