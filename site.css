@@ -165,3 +165,11 @@ body { font-size: 1.0625rem; }
 .choice:has(input:focus-visible) { outline: 2px solid var(--color-mist-ink); outline-offset: 1px; }
 .choice input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--color-mist-ink); cursor: pointer; }
 @media (max-width: 560px) { .choices__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* form confirmation */
+.form[hidden], .form-done[hidden] { display: none; }
+.form-done { display: grid; gap: var(--space-sm); padding: var(--space-xl); background: var(--color-mist-2); border: 1px solid var(--color-mist-rule); border-radius: var(--radius-card); color: var(--color-mist-ink); }
+.form-done h3 { font-size: var(--text-2xl); }
+.form-done p { color: var(--color-mist-muted); max-width: 36ch; }
+.form-done:focus-visible { outline: 2px solid var(--color-mist-ink); outline-offset: 2px; }
+.form__status[data-state="error"] { font-size: 1rem; font-weight: 600; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-error); border-radius: var(--radius-card); }
