@@ -18,7 +18,9 @@ document.documentElement.classList.add('js');
     status.textContent = 'Sending…';
     btn.disabled = true;
     var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    new FormData(form).forEach(function (v, k) {
+      if (k === 'interest') { data.interest = data.interest ? data.interest + ', ' + v : v; } else { data[k] = v; }
+    });
     fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
       .then(function (res) {
