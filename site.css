@@ -150,3 +150,6 @@ body { font-size: 1.0625rem; }
   .row h3 { font-size: var(--text-2xl); }
 }
 @media (prefers-reduced-motion: reduce) { .js .rise { opacity: 1; transform: none; } }
+
+.inline-link { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.inline-link:hover { text-decoration-thickness: 2px; }
