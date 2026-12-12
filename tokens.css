@@ -8,13 +8,13 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(39% 0.028 245); --color-paper-2: oklch(34% 0.028 245); --color-paper-3: oklch(29% 0.026 245);
-  --color-ink: oklch(97.5% 0.022 150); --color-ink-2: oklch(89% 0.02 160); --color-muted: oklch(78% 0.02 210);
-  --color-rule: oklch(97% 0.02 150 / 0.18);
-  --color-accent: oklch(84% 0.07 215); --color-accent-ink: oklch(26% 0.03 245); --color-focus: oklch(88% 0.09 215);
-  --font-display: "Playfair Display", ui-serif, Georgia, serif; --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
+  --color-paper: oklch(24% 0.052 158); --color-paper-2: oklch(19.5% 0.045 158); --color-paper-3: oklch(29.5% 0.05 158);
+  --color-ink: oklch(93% 0.022 88); --color-ink-2: oklch(81% 0.035 150); --color-muted: oklch(69% 0.045 150);
+  --color-rule: oklch(35% 0.05 158);
+  --color-accent: oklch(87% 0.19 118); --color-accent-2: oklch(92% 0.13 118); --color-accent-deep: oklch(46% 0.12 128); --color-accent-ink: oklch(22% 0.05 158); --color-focus: oklch(92% 0.13 118);
+  --font-display: "Prata", Georgia, serif; --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif; --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
   --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.015em; --display-weight: 500;
-  --color-mist: oklch(96.5% 0.014 160); --color-mist-2: oklch(93% 0.018 170); --color-mist-ink: oklch(29% 0.03 245); --color-mist-muted: oklch(47% 0.025 245); --color-mist-rule: oklch(29% 0.03 245 / 0.16);
-  --radius-card: 6px; --container: 1240px;
+  --tracking-display: -0.005em; --display-weight: 400;
+  --color-mist: oklch(93% 0.022 88); --color-mist-2: oklch(89% 0.026 90); --color-mist-ink: oklch(24% 0.052 158); --color-mist-muted: oklch(40% 0.06 150); --color-mist-rule: oklch(24% 0.052 158 / 0.2);
+  --radius-card: 0; --container: 1240px;
 }

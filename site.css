@@ -1,13 +1,12 @@
-/* Hallmark · shape: kept (three page brand site) · genre: editorial · theme: brand
- * paper: oklch(39% 0.028 245) · accent: oklch(84% 0.07 215) · display: Playfair Display · body: Hanken Grotesk · hero: split, headline left, the client logo large on the right · nav: edge-aligned, links only on the home page · footer: a mast, the wordmark over the links · signature: the client logo, large, on the slate it was drawn for
+/* Hallmark · shape: kept (three page brand site) · genre: editorial · theme: hedgerow (by request) · hedgerow: hedge
+ * paper: oklch(24% 0.052 158) · accent: oklch(87% 0.19 118) · display: Prata · body: Manrope · hero: split, headline left, the client logo large on the right · nav: edge-aligned, links only on the home page · footer: a mast, the wordmark over the links · signature: the client logo, large, on leaf green
  * axes: dark/high-contrast-serif/chromatic-blue · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E, no photography beyond the owner portrait; type and the real logo carry the page */
 @import url("./tokens.css");
 @import url("./base.css");
 
-@font-face { font-family: "Playfair Display"; src: url("./assets/fonts/playfair.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
-@font-face { font-family: "Playfair Display"; src: url("./assets/fonts/playfair-italic.woff2") format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
-@font-face { font-family: "Hanken Grotesk"; src: url("./assets/fonts/hanken.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Prata"; src: url("./assets/fonts/prata.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url("./assets/fonts/manrope.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; }
 
 body { font-size: 1.0625rem; }
 
@@ -20,20 +19,23 @@ body { font-size: 1.0625rem; }
 .nav__links a:hover, .nav__links a[aria-current="page"] { border-color: var(--color-accent); }
 
 /* buttons: one primary, one quiet */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-accent-ink); font-weight: 600; font-size: var(--text-md); text-decoration: none; border: 1px solid var(--color-ink); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-accent); border-color: var(--color-accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font-weight: 700; font-size: var(--text-sm); border: 1.5px solid var(--color-accent); text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
-.btn--quiet:hover { background: transparent; border-color: var(--color-ink); }
+.btn--quiet { background: transparent; color: var(--color-accent); border-color: var(--color-accent); }
+.btn--quiet:hover { background: transparent; border-color: var(--color-accent-2); color: var(--color-accent-2); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-md); align-items: center; }
 
 /* hero */
-.hero { padding-block: var(--space-xl) var(--space-3xl); }
+.hero { position: relative; isolation: isolate; padding-block: var(--space-xl) var(--space-3xl); }
+.hero__photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: var(--color-paper); }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: saturate(0.9) contrast(1.08) brightness(0.92); }
+.hero__photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--color-paper) 88%, transparent) 0%, color-mix(in oklab, var(--color-paper) 62%, transparent) 55%, color-mix(in oklab, var(--color-paper) 45%, transparent) 100%); }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-2xl); align-items: center; min-height: min(560px, calc(100svh - 220px)); }
 .hero h1 { font-size: var(--text-display); max-width: 12ch; }
 /* Client decision: the one italic word in the hero head ("can") is requested by the owner, a Floor 38i exception outside the linter's waiver system. */
-.hero h1 em { font-style: italic; }
+.hero h1 em { font-style: normal; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
 .hero .lead { margin-top: var(--space-lg); color: var(--color-ink-2); max-width: 34ch; }
 .hero .actions { margin-top: var(--space-xl); }
 .hero__logo { justify-self: end; width: 100%; max-width: 580px; }
@@ -82,7 +84,7 @@ body { font-size: 1.0625rem; }
 .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--color-mist-muted); }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-mist-ink); outline-offset: 1px; background: var(--color-mist); }
 .band--mist .btn { background: var(--color-mist-ink); border-color: var(--color-mist-ink); color: var(--color-mist); justify-self: start; }
-.band--mist .btn:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--mist .btn:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); color: var(--color-ink); }
 .form__status { min-height: 1.5em; font-size: var(--text-sm); color: var(--color-mist-muted); }
 .form__status[data-state="error"] { color: var(--color-error); }
 .form__status[data-state="ok"] { color: var(--color-success); }
@@ -130,7 +132,7 @@ body { font-size: 1.0625rem; }
 .footer__legal { margin-top: var(--space-2xl); color: var(--color-muted); font-size: var(--text-sm); max-width: 90ch; display: grid; gap: var(--space-sm); }
 
 /* one entrance, off for reduced motion and when scripting is off */
-.js .rise { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js .rise { opacity: 1; transform: none; }
 .js .rise.in { opacity: 1; transform: none; }
 
 @media (max-width: 60rem) {
@@ -173,3 +175,9 @@ body { font-size: 1.0625rem; }
 .form-done p { color: var(--color-mist-muted); max-width: 36ch; }
 .form-done:focus-visible { outline: 2px solid var(--color-mist-ink); outline-offset: 2px; }
 .form__status[data-state="error"] { font-size: 1rem; font-weight: 600; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-error); border-radius: var(--radius-card); }
+
+/* hedgerow: moss underline on cream bands, square wells */
+.band--mist a, .band--mist .inline-link { text-decoration-color: var(--color-accent-deep); }
+.band--mist .field input:focus-visible, .band--mist .field textarea:focus-visible { outline-color: var(--color-accent-deep); }
+.choice, .field input, .field textarea, .form-done { border-radius: 0; }
+.row h3, .product h2 { font-weight: 400; }
