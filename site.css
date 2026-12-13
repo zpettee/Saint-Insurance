@@ -76,9 +76,6 @@ body { font-size: 1.0625rem; }
 .contact h2 { font-size: var(--text-section); }
 .contact .big-phone { display: inline-block; margin-top: var(--space-lg); font-family: var(--font-display); font-size: var(--text-2xl); text-decoration: none; border-bottom: 1px solid var(--color-mist-ink); }
 .contact .muted { margin-top: var(--space-md); }
-.contact__face { margin: var(--space-xl) 0 0; width: 200px; }
-.contact__face img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-.contact__face figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-mist-muted); }
 .form { display: grid; gap: var(--space-md); }
 .form__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 .field { display: grid; gap: var(--space-xs); }
