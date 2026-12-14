@@ -86,6 +86,8 @@ body { font-size: 1.0625rem; }
 .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-mist-ink); outline-offset: 1px; background: var(--color-mist); }
 .band--mist .btn { background: var(--color-mist-ink); border-color: var(--color-mist-ink); color: var(--color-mist); justify-self: start; }
 .band--mist .btn:hover { background: var(--color-paper-3); border-color: var(--color-paper-3); }
+.band--mist .btn--quiet { background: transparent; color: var(--color-mist-ink); border-color: var(--color-mist-ink); margin-top: var(--space-md); }
+.band--mist .btn--quiet:hover { background: var(--color-mist-2); border-color: var(--color-mist-ink); color: var(--color-mist-ink); }
 .form__status { min-height: 1.5em; font-size: var(--text-sm); color: var(--color-mist-muted); }
 .form__status[data-state="error"] { color: var(--color-error); }
 .form__status[data-state="ok"] { color: var(--color-success); }
