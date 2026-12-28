@@ -9,11 +9,12 @@ export default async function handler(req, res) {
   if (b.website) return res.status(200).json({ ok: true }); // honeypot
   const clean = (v, n) => String(v || '').replace(/[\r\n]+/g, ' ').slice(0, n).trim();
   const name = clean(b.name, 100), phone = clean(b.phone, 40), email = clean(b.email, 120), interest = clean(Array.isArray(b.interest) ? b.interest.join(', ') : b.interest, 300);
+  const source = clean(b.source, 60);
   const message = String(b.message || '').slice(0, 2000).trim();
   if (!name || (!phone && !email)) return res.status(400).json({ message: 'Please add your name and a phone number or email.' });
   const key = process.env.RESEND_API_KEY, to = process.env.CONTACT_TO;
   if (!key || !to) return res.status(503).json({ message: 'The form is not active yet. Please call 770.843.5000.' });
-  const text = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nInterested in: ${interest || 'Not specified'}\n\n${message}`;
+  const text = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nInterested in: ${interest || 'Not specified'}\nHeard about us: ${source || 'Not specified'}\n\n${message}`;
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
