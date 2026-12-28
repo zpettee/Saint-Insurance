@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Insurance Calculator | Saint Insurance Agency</title>
+<meta name="description" content="Answer six quick questions to estimate how much life insurance your family may need. Free, private, and no email required to see your number.">
+<link rel="canonical" href="https://www.saint-insurance.com/calculator">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Saint Insurance Agency">
+<meta property="og:title" content="How much would your family be short?">
+<meta property="og:description" content="Answer six quick questions to estimate how much life insurance your family may need. Free, private, and no email required to see your number.">
+<meta property="og:url" content="https://www.saint-insurance.com/calculator">
+<meta name="theme-color" content="#3d4a55">
+<link rel="preload" href="assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="calculator.css">
+<script src="main.js" defer></script>
+<script type="module" src="calculator.js"></script>
+</head>
+<body>
+<header class="container">
+<nav class="nav" aria-label="Main">
+<a class="nav__brand" href="index.html" aria-label="Saint Insurance Agency, home"><img src="assets/logo-light.svg" alt="Saint Insurance Agency" width="149" height="52"></a>
+<ul class="nav__links">
+<li><a href="index.html">Home</a></li>
+<li><a href="products.html">Products</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="index.html#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+<main>
+<section class="calc">
+<div class="container"><div class="calc__inner">
+
+<div data-intro>
+<h1>How much would your family be short?</h1>
+<p class="lead">Answer six quick questions and see your number. It takes about a minute, and you do not need to give your email.</p>
+<div class="actions"><button class="btn" type="button" data-start>Find my number</button></div>
+<noscript><p class="lead">The calculator needs JavaScript. You can also call us at 770.843.5000.</p></noscript>
+<p class="calc__fine">This is an estimate to help you plan. It is not a quote or financial, legal or tax advice. Your answers stay on your device unless you ask us to review them.</p>
+</div>
+
+<form data-quiz hidden novalidate>
+<div class="calc__top"><span data-step role="status"></span><button class="calc__text" type="button" data-skip>Skip</button><progress data-progress max="6" value="1" aria-label="Progress"></progress></div>
+<h2><label for="answer" id="question" data-question tabindex="-1"></label></h2>
+<p class="lead" id="help"></p>
+<div class="calc__money" data-money><span aria-hidden="true">$</span><input id="answer" type="text" inputmode="numeric" autocomplete="off" aria-describedby="help answer-error"></div>
+<div class="calc__count" data-count role="group" aria-labelledby="question" hidden><button type="button" data-less aria-label="One less">&minus;</button><output aria-live="polite">0</output><button type="button" data-more aria-label="One more">+</button></div>
+<p class="calc__error" id="answer-error" role="alert" data-error></p>
+<div class="actions"><button class="btn" type="submit" data-next>Next</button><button class="btn btn--quiet" type="button" data-back>Back</button></div>
+</form>
+
+<div data-result hidden>
+<h2 class="calc__result-title" tabindex="-1" data-result-title></h2>
+<p class="calc__gap" data-gap></p>
+<p class="lead" data-summary></p>
+<div class="actions"><button class="btn" type="button" data-review>Review this with Zac</button><button class="btn btn--quiet" type="button" data-restart>Change my answers</button></div>
+<div data-breakdown>
+<ul class="calc__rows">
+<li><span>Income to replace</span><b data-amount="income"></b><i><span data-bar="income"></span></i></li>
+<li><span>Mortgage</span><b data-amount="mortgage"></b><i><span data-bar="mortgage"></span></i></li>
+<li><span>Other debts</span><b data-amount="debt"></b><i><span data-bar="debt"></span></i></li>
+<li><span>College</span><b data-amount="education"></b><i><span data-bar="education"></span></i></li>
+</ul>
+<div class="calc__assume"><p data-assume></p>
+<details><summary>Change these assumptions</summary>
+<div class="form__pair" data-assumptions><div class="field"><label for="years">Years of income</label><input id="years" type="text" inputmode="numeric" autocomplete="off"></div><div class="field"><label for="college">College cost per child ($)</label><input id="college" type="text" inputmode="numeric" autocomplete="off"></div></div>
+</details></div>
+</div>
+<p class="calc__fine">This is an estimate, not a quote or financial, legal or tax advice. The coverage you need and can qualify for may be different.</p>
+</div>
+
+</div></div>
+</section>
+
+<section class="band band--mist review" id="review" hidden>
+<div class="container contact">
+<div>
+<h2 tabindex="-1" data-review-title>Review this with Zac</h2>
+<p class="lead muted" data-review-gap></p>
+<p class="muted">Zac Pettee is licensed in Georgia and Ohio. Prefer to talk now?</p>
+<a class="big-phone" href="tel:+17708435000">770.843.5000</a>
+</div>
+<div>
+<form class="form" data-calc-form novalidate>
+<div class="form__pair">
+<div class="field"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name" maxlength="100" required></div>
+<div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40" required></div>
+</div>
+<div class="form__pair">
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
+<div class="field"><label for="state">State you live in</label><select id="state" name="state" required><option value="">Choose one</option></select></div>
+</div>
+<div class="field"><label for="note">Best time to call, or anything we should know (optional)</label><textarea id="note" name="note" maxlength="1000"></textarea></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<label class="consent"><input type="checkbox" name="consent" value="yes" required><span data-consent></span></label>
+<p class="form__status" role="status" aria-live="polite"></p>
+<p class="form__note muted">Your answers are sent with this request. <a href="privacy.html">Privacy policy</a></p>
+<button class="btn" type="submit">Send request</button>
+</form>
+<div class="form-done" data-calc-done hidden tabindex="-1" role="status"><h3>Thanks, we got your request.</h3><p>Pick a time to talk with Zac, or we will reach out to you.</p><a class="btn" href="https://calendly.com/zacpettee/30min" target="_blank" rel="noopener">Book a time now</a></div>
+</div>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="footer__top">
+<a class="footer__brand" href="index.html" aria-label="Saint Insurance Agency, home"><img src="assets/logo-light.svg" alt="Saint Insurance Agency" width="218" height="76"></a>
+<div class="footer__nav">
+<ul><li class="muted">Pages</li><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li><li><a href="calculator.html">Coverage calculator</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
+<ul><li class="muted">Reach us</li><li><a href="tel:+17708435000">770.843.5000</a></li><li><a href="mailto:Zac.Pettee@saint-insurance.com">Zac.Pettee@saint-insurance.com</a></li><li>Cumming, Georgia</li><li><a href="index.html#contact">Request a consultation</a></li></ul>
+</div>
+</div>
+<div class="footer__legal">
+<p>Saint Insurance Agency is licensed in Georgia and Ohio. National Producer Number (NPN): 17800379.</p>
+<p>Products, features and availability vary by carrier and state. Nothing on this site is tax, legal or investment advice, and no outcome is guaranteed. Carrier names and logos belong to their owners.</p>
+</div>
+</div>
+</footer>
+</body>
+</html>

@@ -12,3 +12,6 @@ Vercel steps (short version)
 1. Unzip, then either push the folder to a GitHub repo and import it at vercel.com/new (Framework Preset: Other, leave build settings empty), or run "npx vercel" in the folder and then "npx vercel --prod".
 2. Project Settings, Environment Variables: add RESEND_API_KEY and CONTACT_TO (Zac.Pettee@saint-insurance.com), then redeploy.
 3. Project Settings, Domains: add your domain and follow the DNS instructions.
+
+Coverage calculator (calculator.html)
+Math, consent wording and licensed states live in calc.js, used by both the page and api/calculator.js. Requests are emailed with the same RESEND_API_KEY and CONTACT_TO as the contact form.

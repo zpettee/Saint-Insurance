@@ -6,6 +6,7 @@
 
 - [Home](https://www.saint-insurance.com/): What the agency offers, the carriers it works with, common questions and how to get in touch.
 - [Products and services](https://www.saint-insurance.com/products): Term, universal and indexed universal life, indexed annuities, LegalShield and UnitedHealthcare coverage.
+- [Coverage calculator](https://www.saint-insurance.com/calculator): Six questions that estimate how much life insurance a family may need.
 - [About Zac Pettee](https://www.saint-insurance.com/about): Background of the founder and licensed agent, including 16 years in corporate finance and pricing.
 - [Privacy policy](https://www.saint-insurance.com/privacy): What information the site collects and how it is used.
 
